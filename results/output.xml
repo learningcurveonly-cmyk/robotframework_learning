@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.10.11 on win32)" generated="2026-02-22T20:27:42.431977" rpa="false" schemaversion="5">
+<suite id="s1" name="Ui" source="d:\robotframework\tests\ui">
+<kw name="Connect To PostgreSQL" type="SETUP">
+<kw name="Connect To Database" owner="DatabaseLibrary">
+<msg time="2026-02-22T20:27:42.762798" level="INFO">Looking for configuration file: 'resources\db.cfg'</msg>
+<msg time="2026-02-22T20:27:42.764808" level="INFO">Configuration file doesn't exist</msg>
+<msg time="2026-02-22T20:27:42.776385" level="INFO">Connect to DB using : psycopg2.connect(database='robotframework', user='postgres', password=***, host='127.0.0.1', port=5432)</msg>
+<msg time="2026-02-22T20:27:42.957069" level="INFO">${connection} = None</msg>
+<var>${connection}</var>
+<arg>psycopg2</arg>
+<arg>${DBNAME}</arg>
+<arg>${DBUSER}</arg>
+<arg>${DBPASS}</arg>
+<arg>${DBHOST}</arg>
+<arg>${DBPORT}</arg>
+<doc>Creates a database connection using the DB API 2.0 ``db_module`` and the parameters provided.
+Along with listed commonly used arguments (`db_name`, `db_host` etc.)
+you can set any other DB module specific parameters as key/value pairs.</doc>
+<status status="PASS" start="2026-02-22T20:27:42.762798" elapsed="0.194271"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Database connection successful</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:42.957069" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:42.762798" elapsed="0.200969"/>
+</kw>
+<suite id="s1-s1" name="HomePage" source="d:\robotframework\tests\ui\HomePage.robot">
+<test id="s1-s1-t1" name="Authentication to sauce lab application with Home page navigation" line="18">
+<kw name="Test Setting Up" type="SETUP">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Doing Test Setup</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:43.147895" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:43.147895" elapsed="0.000000"/>
+</kw>
+<kw name="Fire Any Select Query" owner="configs">
+<kw name="Query" owner="DatabaseLibrary">
+<msg time="2026-02-22T20:27:43.147895" level="INFO" html="true">Executing sql:&lt;br&gt;&lt;code style="font-weight: bold;"&gt;select * from testdata.login_credentials&lt;/code&gt;</msg>
+<msg time="2026-02-22T20:27:43.147895" level="INFO">Commit the transaction</msg>
+<msg time="2026-02-22T20:27:43.147895" level="INFO" html="true">&lt;div style="max-width: 100%; overflow-x: auto; max-height: 500px; overflow-y: auto;"&gt;&lt;table style="width: auto; border-collapse: collapse; border: 2px solid rgb(140 140 140)"&gt;&lt;caption style="text-align: left; font-weight: bold; padding: 5px;"&gt;Query returned 5 rows&lt;/caption&gt;&lt;tr&gt;&lt;th scope="col" style="position: sticky; top: 0; color:black; background-color: #d6ecd4; border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;Row&lt;/th&gt;&lt;th scope="col" style="position: sticky; top: 0; background-color: #505050; color: #fff;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;id&lt;/th&gt;&lt;th scope="col" style="position: sticky; top: 0; background-color: #505050; color: #fff;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;username&lt;/th&gt;&lt;th scope="col" style="position: sticky; top: 0; background-color: #505050; color: #fff;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;password&lt;/th&gt;&lt;th scope="col" style="position: sticky; top: 0; background-color: #505050; color: #fff;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;active&lt;/th&gt;&lt;th scope="col" style="position: sticky; top: 0; background-color: #505050; color: #fff;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;type&lt;/th&gt;&lt;/tr&gt;&lt;tr style="background-color: var(--secondary-color, #eee)"&gt;&lt;th scope="row" style="color:black; background-color: #d6ecd4;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;0&lt;/th&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;1&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;performance_glitch_user&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;secret_sauce&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;True&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;performance&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row" style="color:black; background-color: #d6ecd4;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;1&lt;/th&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;2&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;problem_user&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;secret_sauce&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;True&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;problem&lt;/td&gt;&lt;/tr&gt;&lt;tr style="background-color: var(--secondary-color, #eee)"&gt;&lt;th scope="row" style="color:black; background-color: #d6ecd4;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;2&lt;/th&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;3&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;locked_out_user&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;secret_sauce&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;True&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;locked&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row" style="color:black; background-color: #d6ecd4;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;3&lt;/th&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;4&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;standard_user&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;secret_sauce&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;True&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;standard&lt;/td&gt;&lt;/tr&gt;&lt;tr style="background-color: var(--secondary-color, #eee)"&gt;&lt;th scope="row" style="color:black; background-color: #d6ecd4;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;4&lt;/th&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;5&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;error_user&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;secret_sauce&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;True&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;error&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;</msg>
+<msg time="2026-02-22T20:27:43.147895" level="INFO">${rows} = [(1, 'performance_glitch_user', 'secret_sauce', True, 'performance'), (2, 'problem_user', 'secret_sauce', True, 'problem'), (3, 'locked_out_user', 'secret_sauce', True, 'locked'), (4, 'standard_user',...</msg>
+<var>${rows}</var>
+<arg>${query}</arg>
+<doc>Runs a query with the ``select_statement`` and returns the result as list of rows.
+The type of row values depends on the database module -
+usually they are tuples or tuple-like objects.</doc>
+<status status="PASS" start="2026-02-22T20:27:43.147895" elapsed="0.000000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${rows}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:43.147895" elapsed="0.000000"/>
+</kw>
+<kw name="Return From Keyword" owner="BuiltIn">
+<msg time="2026-02-22T20:27:43.155807" level="INFO">Returning from the enclosing user keyword.</msg>
+<arg>${rows}</arg>
+<doc>Returns from the enclosing user keyword.</doc>
+<status status="PASS" start="2026-02-22T20:27:43.155807" elapsed="0.000000"/>
+</kw>
+<msg time="2026-02-22T20:27:43.155807" level="INFO">${rows} = [(1, 'performance_glitch_user', 'secret_sauce', True, 'performance'), (2, 'problem_user', 'secret_sauce', True, 'problem'), (3, 'locked_out_user', 'secret_sauce', True, 'locked'), (4, 'standard_user',...</msg>
+<var>${rows}</var>
+<arg>select * from testdata.login_credentials</arg>
+<status status="PASS" start="2026-02-22T20:27:43.147895" elapsed="0.007912"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${rows}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:43.157184" elapsed="0.000000"/>
+</kw>
+<kw name="Login to SauceLab URL" owner="Login">
+<kw name="Sum Of Two Numbers" owner="commonFunctions">
+<msg time="2026-02-22T20:27:43.158675" level="INFO">${result1} = 11</msg>
+<var>${result1}</var>
+<arg>5</arg>
+<arg>6</arg>
+<status status="PASS" start="2026-02-22T20:27:43.158675" elapsed="0.000000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Result is ${result1}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:43.158675" elapsed="0.000000"/>
+</kw>
+<kw name="Open the sauelaburl" owner="configs">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:43.162312" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com'.</msg>
+<arg>${SAUCE_LAB_URL}</arg>
+<arg>${Browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-22T20:27:43.158675" elapsed="1.986890"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:43.158675" elapsed="1.986890"/>
+</kw>
+<kw name="Set Selenium Implicit Wait" owner="SeleniumLibrary">
+<arg>${implicit_wait}</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2026-02-22T20:27:45.145565" elapsed="0.000000"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:45.145565" level="INFO">Clicking element 'id=user-name'.</msg>
+<arg>id=user-name</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-22T20:27:45.145565" elapsed="0.140671"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:45.286236" level="INFO">Typing text 'standard_user' into text field 'id=user-name'.</msg>
+<arg>id=user-name</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-22T20:27:45.286236" elapsed="0.136079"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:45.422315" level="INFO">Clicking element 'id=password'.</msg>
+<arg>id=password</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-22T20:27:45.422315" elapsed="0.123327"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:45.545642" level="INFO">Typing text 'secret_sauce' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-22T20:27:45.545642" elapsed="0.117489"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:45.663131" level="INFO">Clicking element 'id=login-button'.</msg>
+<arg>id=login-button</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-22T20:27:45.663131" elapsed="0.185651"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:46.013228" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-17.png"&gt;&lt;img src="selenium-screenshot-17.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-02-22T20:27:45.848782" elapsed="0.164446"/>
+</kw>
+<arg>${rows[3][1]}</arg>
+<arg>${rows[3][2]}</arg>
+<status status="PASS" start="2026-02-22T20:27:43.158675" elapsed="2.854553"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-02-22T20:27:49.026143" level="INFO">Slept 3 seconds.</msg>
+<arg>${sleep_time}</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-02-22T20:27:46.013228" elapsed="3.012915"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:49.058500" level="INFO">Current page contains text 'Sauce Labs Backpack'.</msg>
+<arg>Sauce Labs Backpack</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-02-22T20:27:49.026143" elapsed="0.032357"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:49.222816" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-18.png"&gt;&lt;img src="selenium-screenshot-18.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-02-22T20:27:49.058500" elapsed="0.164316"/>
+</kw>
+<kw name="Test Tearing Down" type="TEARDOWN">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Doing Test Teardown</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:49.222816" elapsed="0.000000"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:49.356784" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-19.png"&gt;&lt;img src="selenium-screenshot-19.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-02-22T20:27:49.222816" elapsed="0.133968"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-02-22T20:27:49.356784" elapsed="2.129446"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:49.222816" elapsed="2.263414"/>
+</kw>
+<tag>smoke</tag>
+<status status="PASS" start="2026-02-22T20:27:43.142557" elapsed="8.343673"/>
+</test>
+<test id="s1-s1-t2" name="Mark Status and Result in JIRA" line="28">
+<kw name="Test Setting Up" type="SETUP">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Doing Test Setup</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:51.486230" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:51.486230" elapsed="0.000000"/>
+</kw>
+<kw name="Mark Status In Attlasian JIRA" owner="markStatus">
+<msg time="2026-02-22T20:27:53.307595" level="INFO">Issue DEMO-1 updated with transition = RESOLVED</msg>
+<arg>DEMO-1</arg>
+<arg>RESOLVED</arg>
+<status status="PASS" start="2026-02-22T20:27:51.486230" elapsed="1.821365"/>
+</kw>
+<kw name="Mark Test Result In Attlasian JIRA" owner="markResult">
+<msg time="2026-02-22T20:27:53.307595" level="INFO">Updating issue "DEMO-1" with "{'customfield_10053': {'value': 'PASSED'}}", "None", "None", and "None"</msg>
+<msg time="2026-02-22T20:27:53.712344" level="INFO">Issue DEMO-1 updated with Test Result = PASSED</msg>
+<arg>DEMO-1</arg>
+<arg>PASSED</arg>
+<status status="PASS" start="2026-02-22T20:27:53.307595" elapsed="0.404749"/>
+</kw>
+<kw name="Test Tearing Down" type="TEARDOWN">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Doing Test Teardown</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:53.726851" elapsed="0.000000"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:53.729421" level="INFO">Cannot capture screenshot because no browser is open.</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-02-22T20:27:53.726851" elapsed="0.002570"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-02-22T20:27:53.729421" elapsed="0.000640"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:53.726192" elapsed="0.003869"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:51.486230" elapsed="2.243831"/>
+</test>
+<status status="PASS" start="2026-02-22T20:27:42.963767" elapsed="10.768873"/>
+</suite>
+<suite id="s1-s2" name="Products" source="d:\robotframework\tests\ui\products.robot">
+<test id="s1-s2-t1" name="Products on Home page" line="15">
+<kw name="Test Setting Up" type="SETUP">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Doing Test Setup</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:53.758701" elapsed="0.002977"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:53.758701" elapsed="0.002977"/>
+</kw>
+<kw name="Fire Any Select Query" owner="configs">
+<kw name="Query" owner="DatabaseLibrary">
+<msg time="2026-02-22T20:27:53.761678" level="INFO" html="true">Executing sql:&lt;br&gt;&lt;code style="font-weight: bold;"&gt;select * from testdata.login_credentials&lt;/code&gt;</msg>
+<msg time="2026-02-22T20:27:53.761678" level="INFO">Commit the transaction</msg>
+<msg time="2026-02-22T20:27:53.761678" level="INFO" html="true">&lt;div style="max-width: 100%; overflow-x: auto; max-height: 500px; overflow-y: auto;"&gt;&lt;table style="width: auto; border-collapse: collapse; border: 2px solid rgb(140 140 140)"&gt;&lt;caption style="text-align: left; font-weight: bold; padding: 5px;"&gt;Query returned 5 rows&lt;/caption&gt;&lt;tr&gt;&lt;th scope="col" style="position: sticky; top: 0; color:black; background-color: #d6ecd4; border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;Row&lt;/th&gt;&lt;th scope="col" style="position: sticky; top: 0; background-color: #505050; color: #fff;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;id&lt;/th&gt;&lt;th scope="col" style="position: sticky; top: 0; background-color: #505050; color: #fff;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;username&lt;/th&gt;&lt;th scope="col" style="position: sticky; top: 0; background-color: #505050; color: #fff;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;password&lt;/th&gt;&lt;th scope="col" style="position: sticky; top: 0; background-color: #505050; color: #fff;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;active&lt;/th&gt;&lt;th scope="col" style="position: sticky; top: 0; background-color: #505050; color: #fff;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;type&lt;/th&gt;&lt;/tr&gt;&lt;tr style="background-color: var(--secondary-color, #eee)"&gt;&lt;th scope="row" style="color:black; background-color: #d6ecd4;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;0&lt;/th&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;1&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;performance_glitch_user&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;secret_sauce&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;True&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;performance&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row" style="color:black; background-color: #d6ecd4;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;1&lt;/th&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;2&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;problem_user&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;secret_sauce&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;True&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;problem&lt;/td&gt;&lt;/tr&gt;&lt;tr style="background-color: var(--secondary-color, #eee)"&gt;&lt;th scope="row" style="color:black; background-color: #d6ecd4;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;2&lt;/th&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;3&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;locked_out_user&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;secret_sauce&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;True&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;locked&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row" style="color:black; background-color: #d6ecd4;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;3&lt;/th&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;4&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;standard_user&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;secret_sauce&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;True&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;standard&lt;/td&gt;&lt;/tr&gt;&lt;tr style="background-color: var(--secondary-color, #eee)"&gt;&lt;th scope="row" style="color:black; background-color: #d6ecd4;border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;4&lt;/th&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;5&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;error_user&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;secret_sauce&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;True&lt;/td&gt;&lt;td style="border: 1px solid rgb(160 160 160);padding: 8px 10px;text-align: center;"&gt;error&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;</msg>
+<msg time="2026-02-22T20:27:53.761678" level="INFO">${rows} = [(1, 'performance_glitch_user', 'secret_sauce', True, 'performance'), (2, 'problem_user', 'secret_sauce', True, 'problem'), (3, 'locked_out_user', 'secret_sauce', True, 'locked'), (4, 'standard_user',...</msg>
+<var>${rows}</var>
+<arg>${query}</arg>
+<doc>Runs a query with the ``select_statement`` and returns the result as list of rows.
+The type of row values depends on the database module -
+usually they are tuples or tuple-like objects.</doc>
+<status status="PASS" start="2026-02-22T20:27:53.761678" elapsed="0.000000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${rows}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:53.761678" elapsed="0.000000"/>
+</kw>
+<kw name="Return From Keyword" owner="BuiltIn">
+<msg time="2026-02-22T20:27:53.761678" level="INFO">Returning from the enclosing user keyword.</msg>
+<arg>${rows}</arg>
+<doc>Returns from the enclosing user keyword.</doc>
+<status status="PASS" start="2026-02-22T20:27:53.761678" elapsed="0.000000"/>
+</kw>
+<msg time="2026-02-22T20:27:53.761678" level="INFO">${rows} = [(1, 'performance_glitch_user', 'secret_sauce', True, 'performance'), (2, 'problem_user', 'secret_sauce', True, 'problem'), (3, 'locked_out_user', 'secret_sauce', True, 'locked'), (4, 'standard_user',...</msg>
+<var>${rows}</var>
+<arg>select * from testdata.login_credentials</arg>
+<status status="PASS" start="2026-02-22T20:27:53.761678" elapsed="0.000000"/>
+</kw>
+<kw name="Login to SauceLab URL" owner="Login">
+<kw name="Sum Of Two Numbers" owner="commonFunctions">
+<msg time="2026-02-22T20:27:53.769840" level="INFO">${result1} = 11</msg>
+<var>${result1}</var>
+<arg>5</arg>
+<arg>6</arg>
+<status status="PASS" start="2026-02-22T20:27:53.769840" elapsed="0.000000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Result is ${result1}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:53.769840" elapsed="0.000000"/>
+</kw>
+<kw name="Open the sauelaburl" owner="configs">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:53.769840" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com'.</msg>
+<arg>${SAUCE_LAB_URL}</arg>
+<arg>${Browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-22T20:27:53.769840" elapsed="1.935220"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:53.769840" elapsed="1.935220"/>
+</kw>
+<kw name="Set Selenium Implicit Wait" owner="SeleniumLibrary">
+<arg>${implicit_wait}</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2026-02-22T20:27:55.705060" elapsed="0.005780"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:55.713235" level="INFO">Clicking element 'id=user-name'.</msg>
+<arg>id=user-name</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-22T20:27:55.710840" elapsed="0.118727"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:55.829567" level="INFO">Typing text 'standard_user' into text field 'id=user-name'.</msg>
+<arg>id=user-name</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-22T20:27:55.829567" elapsed="0.150147"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:55.979714" level="INFO">Clicking element 'id=password'.</msg>
+<arg>id=password</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-22T20:27:55.979714" elapsed="0.076761"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:56.056475" level="INFO">Typing text 'secret_sauce' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-22T20:27:56.056475" elapsed="0.105072"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:56.162322" level="INFO">Clicking element 'id=login-button'.</msg>
+<arg>id=login-button</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-22T20:27:56.161938" elapsed="0.178713"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:56.494936" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-20.png"&gt;&lt;img src="selenium-screenshot-20.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-02-22T20:27:56.344802" elapsed="0.150134"/>
+</kw>
+<arg>${rows[3][1]}</arg>
+<arg>${rows[3][2]}</arg>
+<status status="PASS" start="2026-02-22T20:27:53.769840" elapsed="2.725096"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:56.556292" level="INFO">Current page contains text 'Sauce Labs Backpack'.</msg>
+<arg>Sauce Labs Backpack</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-02-22T20:27:56.494936" elapsed="0.063004"/>
+</kw>
+<kw name="Test Tearing Down" type="TEARDOWN">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Doing Test Teardown</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:56.559607" elapsed="0.000000"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:27:56.675979" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-21.png"&gt;&lt;img src="selenium-screenshot-21.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-02-22T20:27:56.561617" elapsed="0.114362"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-02-22T20:27:56.675979" elapsed="2.134753"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:56.557940" elapsed="2.252792"/>
+</kw>
+<tag>smoke</tag>
+<status status="PASS" start="2026-02-22T20:27:53.758701" elapsed="5.052031"/>
+</test>
+<test id="s1-s2-t2" name="Mark Status and Result in JIRA" line="22">
+<kw name="Test Setting Up" type="SETUP">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Doing Test Setup</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:27:58.810732" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:58.810732" elapsed="0.000000"/>
+</kw>
+<kw name="Mark Status In Attlasian JIRA" owner="markStatus">
+<msg time="2026-02-22T20:27:59.761377" level="INFO">Issue DEMO-2 updated with transition = RESOLVED</msg>
+<arg>DEMO-2</arg>
+<arg>RESOLVED</arg>
+<status status="PASS" start="2026-02-22T20:27:58.810732" elapsed="0.950645"/>
+</kw>
+<kw name="Mark Test Result In Attlasian JIRA" owner="markResult">
+<msg time="2026-02-22T20:27:59.761377" level="INFO">Updating issue "DEMO-2" with "{'customfield_10053': {'value': 'PASSED'}}", "None", "None", and "None"</msg>
+<msg time="2026-02-22T20:28:00.276043" level="INFO">Issue DEMO-2 updated with Test Result = PASSED</msg>
+<arg>DEMO-2</arg>
+<arg>PASSED</arg>
+<status status="PASS" start="2026-02-22T20:27:59.761377" elapsed="0.514666"/>
+</kw>
+<kw name="Test Tearing Down" type="TEARDOWN">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Doing Test Teardown</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:28:00.276043" elapsed="0.000000"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-02-22T20:28:00.276043" level="INFO">Cannot capture screenshot because no browser is open.</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-02-22T20:28:00.276043" elapsed="0.000000"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-02-22T20:28:00.276043" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:28:00.276043" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:58.810732" elapsed="1.465311"/>
+</test>
+<status status="PASS" start="2026-02-22T20:27:53.737428" elapsed="6.538615"/>
+</suite>
+<kw name="Disconnect PostgreSQL" type="TEARDOWN">
+<kw name="Disconnect From Database" owner="DatabaseLibrary">
+<doc>Disconnects from the database.</doc>
+<status status="PASS" start="2026-02-22T20:28:00.289815" elapsed="0.000000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Database connection closed</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-02-22T20:28:00.289815" elapsed="0.005062"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:28:00.289815" elapsed="0.005062"/>
+</kw>
+<status status="PASS" start="2026-02-22T20:27:42.433557" elapsed="17.861320"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="2" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Ui" id="s1" pass="4" fail="0" skip="0">Ui</stat>
+<stat name="HomePage" id="s1-s1" pass="2" fail="0" skip="0">Ui.HomePage</stat>
+<stat name="Products" id="s1-s2" pass="2" fail="0" skip="0">Ui.Products</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
